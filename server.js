@@ -9,7 +9,7 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 const passport = require('passport');
 require('./config/passport');
-
+const bookmarkRoutes = require('./routes/bookmarkRoutes');
 
  
 // Middleware
@@ -18,6 +18,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(passport.initialize());
 app.use('/api/users', userRoutes);
 app.use('/api/users/auth', authRoutes);
+app.use('/api/bookmarks', bookmarkRoutes);
 
  
 // Start the server once the database connection is open
