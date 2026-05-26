@@ -18,7 +18,11 @@ router.get(
   '/github/callback',
   passport.authenticate('github', {
     session: false,
-    failureRedirect: '/login',
+
+    // CHANGE:
+    // Redirect to a backend failure route instead of /login,
+    // because this backend does not currently have a /login page.
+    failureRedirect: '/auth/github/failure',
   }),
   (req, res) => {
     try {
@@ -26,8 +30,6 @@ router.get(
       // Create JWT for authenticated GitHub user
       const token = signToken(req.user);
 
-      // TEMP TEST RESPONSE
-      // Later you may redirect to frontend with token
       res.json({
         message: 'GitHub login successful',
         token,
@@ -43,5 +45,13 @@ router.get(
     }
   }
 );
+
+// CHANGE:
+// Add a failure route so OAuth errors return JSON instead of Cannot GET /login
+router.get('/github/failure', (req, res) => {
+  res.status(401).json({
+    message: 'GitHub authentication failed.',
+  });
+});
 
 module.exports = router;
