@@ -3,8 +3,6 @@ const passport = require('passport');
 const { signToken } = require('../utils/auth');
 
 // STEP 1:
-// Start GitHub OAuth login flow
-// Visiting /auth/github redirects user to GitHub login
 router.get(
   '/github',
   passport.authenticate('github', {
@@ -19,10 +17,7 @@ router.get(
   passport.authenticate('github', {
     session: false,
 
-    // CHANGE:
-    // Redirect to a backend failure route instead of /login,
-    // because this backend does not currently have a /login page.
-    failureRedirect: '/auth/github/failure',
+    failureRedirect: '/api/users/auth/github/failure',
   }),
   (req, res) => {
     try {
@@ -46,7 +41,7 @@ router.get(
   }
 );
 
-// CHANGE:
+
 // Add a failure route so OAuth errors return JSON instead of Cannot GET /login
 router.get('/github/failure', (req, res) => {
   res.status(401).json({
