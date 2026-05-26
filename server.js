@@ -7,6 +7,10 @@ const db = require('./config/connection');
 const app = express();
 const PORT = process.env.PORT || 3001;
  
+
+console.log("CLIENT ID:", process.env.GITHUB_CLIENT_ID);
+console.log("CALLBACK:", process.env.GITHUB_CALLBACK_URL);
+
 // Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
