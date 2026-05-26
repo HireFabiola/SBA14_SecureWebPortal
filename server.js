@@ -3,7 +3,7 @@ const express = require('express');
 const path = require('path');
 require('dotenv').config();
 const db = require('./config/connection');
-const routes = require('./routes');
+const routes = require('./routes/userRoutes');
 const app = express();
 const PORT = process.env.PORT || 3001;
  
