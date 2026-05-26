@@ -17,7 +17,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(passport.initialize());
 app.use('/api/users', userRoutes);
-app.use('/auth', authRoutes);
+app.use('/api/users/auth', authRoutes);
 
  
 // Start the server once the database connection is open
